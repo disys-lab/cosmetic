@@ -1,4 +1,5 @@
 import hashlib, torch, ezkl
+from utils.data import crypto_nonce
 
 class SparseMerkleTree:
     def __init__(self,tree_height=256,aggregator_numeric_check=None,transformer_numeric_check=None,default_value=None,length_transform_salt=10,zkp_scale=8,ZERO_SEL=None,rf=1000):
@@ -243,7 +244,7 @@ class SparseMerkleTree:
         summand = leaf_value
         index = 0
         #nonce = torch.randn(self.length_with_nonce+self.length_transform_salt)
-        nonce = torch.randn(self.length_with_ts_salt)
+        nonce = crypto_nonce(self.length_with_ts_salt)
         for sibling, sel in zip(siblings_values, selectors):
             sibling_value = siblings_values[index]
             sibling_hash = self.hash_func(sibling_value)

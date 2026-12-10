@@ -6,6 +6,7 @@ from transformers.Affine import Affine
 from transformers.Exponent import Exponent
 from transformers.Length import Length
 from transformers.LogisticLogLikelihood import LogLogLikelihood
+from utils.data import crypto_nonce
 # torch.manual_seed(1337)
 
 TEST_INCLUSION= True
@@ -124,7 +125,7 @@ if TEST_INCLUSION:
     transformed_hash, raw_hash_present = mrp.transform_individual_data_record(raw_test_record=test_present_data_record)
 
     mrp.test_inclusion(transformed_hash)
-    nonce = torch.randn(total_shape+transform_salt_shape).reshape(1,total_shape+transform_salt_shape)
+    nonce = crypto_nonce(1, total_shape+transform_salt_shape)
     # mrp.path_walk(raw_hash_present,nonce,use_zkp=False,gen_full_proof=gen_full_proof)
     mrp.path_walk(raw_value_hash=raw_hash_present,nonce=nonce,use_zkp=use_zkp,gen_full_proof=gen_full_proof)
 
@@ -138,6 +139,6 @@ if TEST_EXCLUSION:
 
     mrp.test_inclusion(transformed_hash)
 
-    nonce = torch.randn(total_shape+transform_salt_shape).reshape(1,total_shape+transform_salt_shape)
+    nonce = crypto_nonce(1, total_shape+transform_salt_shape)
     # mrp.path_walk(raw_hash_absent,nonce,use_zkp=False,gen_full_proof=gen_full_proof)
     mrp.path_walk(data_record=test_absent_data_record,nonce=nonce,use_zkp=use_zkp,gen_full_proof=gen_full_proof)

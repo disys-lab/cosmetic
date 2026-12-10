@@ -4,6 +4,7 @@ from flask import Flask, jsonify, request, abort, send_file
 import requests 
 from modules.LogisticAccuracy import LogisticAccuracy
 import threading
+from utils.data import crypto_nonce     
 
 API_acc_port = int(os.getenv("API_acc_port", "5012"))
 SAMPLE_INTERVAL = float(os.environ.get("SAMPLE_INTERVAL", "0.5"))
@@ -190,7 +191,7 @@ def generate_proof(cosmet, payload):
     raw_user_hash = payload.get("user_hash")
     if raw_user_hash is None:return {"error": True, "proving_error": "user_hash is None"}
     nonce = payload.get("nonce", None)
-    if nonce is None:nonce = torch.randn(1, cosmet.transform_total_shape)
+    if nonce is None:nonce = crypto_nonce(1, cosmet.transform_total_shape)
     elif isinstance(nonce, list):nonce = torch.tensor(nonce, dtype=torch.float32)
     if not isinstance(nonce, torch.Tensor):return {"error": True, "proving_error": f"nonce must be Tensor/list, got {type(nonce)}"}
     if nonce.ndim != 2 or nonce.shape != (1, cosmet.transform_total_shape):return {"error": True,"proving_error": f"nonce shape must be (1,{cosmet.transform_total_shape}), received {tuple(nonce.shape)}",}

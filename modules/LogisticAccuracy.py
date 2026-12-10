@@ -8,7 +8,7 @@ from merkletree.MerkleProver import MerkleProver
 from aggregators.Adder import Adder
 from transformers.Length import Length
 from transformers.LogisticFunction import LogisticRegression
-from utils.data import RegressionData, create_inclusion_case, create_users
+from utils.data import RegressionData, create_inclusion_case, create_users, crypto_nonce
 
 class LogisticAccuracy:
     def __init__(self,proof_root_path="./proofs/"):
@@ -140,7 +140,8 @@ class LogisticAccuracy:
         return self.mrp2
 
     def buildAllSMT(self):
-        beta_full, raw_data, raw_default_value_acc, raw_default_value_length = self.process_data()
+        beta_full, raw_data, raw_default_value_acc, raw_default_value_length = self.process_data(
+            n_samples=int(os.environ.get("N_SAMPLES", 85)))
 
         self.beta_full = beta_full
         self.raw_data = raw_data
@@ -177,7 +178,7 @@ class LogisticAccuracy:
 
         mrp.test_inclusion(transformed_hash)
         if nonce1 is None:
-            nonce1 = torch.randn(total_transform_salt_shape).reshape(1, total_transform_salt_shape)
+                        nonce1 = crypto_nonce(1, total_transform_salt_shape)
         mrp.path_walk(raw_value_hash=raw_hash_present, nonce=nonce1, use_zkp=self.use_zkp, gen_full_proof=self.gen_full_proof)
 
     def constructInExTestcases(self,mode="inc"):

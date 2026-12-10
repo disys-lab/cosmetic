@@ -1,3 +1,4 @@
+import os
 import numpy as np
 import torch
 import pickle
@@ -5,6 +6,15 @@ from collections import defaultdict
 
 
 ######## General Utils #############
+def crypto_nonce(*shape):
+    if os.environ.get("CSPRNG", "1") == "0":
+        return torch.randn(*shape)
+    n = 1
+    for s in shape:
+        n *= s
+    raw = os.urandom(n * 4)
+    vals = [int.from_bytes(raw[i * 4:(i + 1) * 4], "big") / (2 ** 32) for i in range(n)]
+    return torch.tensor(vals, dtype=torch.float32).reshape(shape)
 
 def print_root_value(mrp, title):
     root_value_array = mrp.root_value
