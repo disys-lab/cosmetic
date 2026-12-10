@@ -4,6 +4,7 @@ from flask import Flask, jsonify, request, abort, send_file
 import requests 
 from modules.KolmogorovSmirnov import KolmogorovSmirnov
 import threading
+from utils.data import crypto_nonce
 
 API_ks_port = int(os.getenv("API_ks_port", "5013"))
 STATS_LOGGER_URL = os.getenv("STATS_LOGGER_URL", "http://localhost:5003")
@@ -201,7 +202,7 @@ def generate_proof(cosmet, payload):
         return {"error": True, "proving_error": "user_hash is None"}
     nonce = payload.get("nonce", None)
     if nonce is None:
-        nonce = torch.randn_like(cosmet.mrp1.root_value)
+        nonce = crypto_nonce(*cosmet.mrp1.root_value.shape)
     elif isinstance(nonce, list):
         nonce = torch.tensor(nonce, dtype=torch.float32)
     active_smts = []

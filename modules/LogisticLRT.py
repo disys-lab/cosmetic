@@ -12,7 +12,7 @@ from transformers.Length import Length   # not used here but kept if you want it
 from transformers.LogisticLogLikelihood import LogLogLikelihood
 from postaggregators.LRTStatistic import LRTStatistic
 
-from utils.data import RegressionData, create_inclusion_case, create_users
+from utils.data import RegressionData, create_inclusion_case, create_users, crypto_nonce
 
 
 class LogisticLRT:
@@ -307,7 +307,7 @@ class LogisticLRT:
 
         mrp.test_inclusion(transformed_hash)
         if nonce is None:
-            nonce = torch.randn_like(mrp.root_value)
+            nonce = crypto_nonce(*mrp.root_value.shape)
             # nonce = torch.randn(total_shape).reshape(1, total_shape)
 
         mrp.path_walk(

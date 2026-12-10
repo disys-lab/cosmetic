@@ -9,7 +9,7 @@ from merkletree.MerkleProver import MerkleProver
 from aggregators.Adder import Adder
 from transformers.BinCount import BinCount
 from postaggregators.MaxGap import MaxAbsGap
-from utils.data import setup_ks_HD_example, create_inclusion_case
+from utils.data import setup_ks_HD_example, create_inclusion_case, crypto_nonce
 
 
 class KolmogorovSmirnov:
@@ -209,7 +209,7 @@ class KolmogorovSmirnov:
         #nonce = torch.randn(total_transform_salt_shape).reshape(1, total_transform_salt_shape)
 
         if nonce is None:
-            nonce = torch.randn_like(mrp.root_value)
+            nonce = crypto_nonce(*mrp.root_value.shape)
             # nonce = torch.randn(total_transform_salt_shape).reshape(1, total_transform_salt_shape)
 
         mrp.path_walk(
