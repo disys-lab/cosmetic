@@ -232,7 +232,7 @@ class SparseMerkleTree:
         hash_path.append(root["hash"])
         return hash_path, full_proof_values, full_proof_hashes
 
-    def verify_proof(self, leaf_value, siblings_values, selectors, root_value):
+    def verify_proof(self, leaf_value, siblings_values, selectors, root_value,node_table=None):
         leaf_hash = self.hash_func(leaf_value)
         node = leaf_hash
         if leaf_hash != self.default_string:
@@ -256,9 +256,35 @@ class SparseMerkleTree:
                 node, summand = self.hash_node(left_value=summand, right_value=sibling_value,left_hash=node,right_hash=sibling_hash,sel=torch.tensor([0.0]),nonce=nonce)
             index = index+1
         proof_valid = node == self.hash_func(root_value)
+
+        # node-table check (T^node): reconstruct the leaf index from the selector bits (LSB first)
+        leaf_index = sum(int(s) << lvl for lvl, s in enumerate(selectors))
+        sibling_hashes = hash_path[1:1 + len(siblings_values)]
+        proof_valid = proof_valid and self.check_node_table(leaf_index, leaf_hash, sibling_hashes, node_table)
         #assert proof_valid
         hash_path.append(node)
         return proof_valid, key_present,hash_path
+
+    def check_node_table(self, leaf_index, leaf_hash, sibling_hashes, node_table=None):
+        """Check a receipt's leaf and sibling hashes against the public node table T^node."""
+        table = self.tree_only_hashes if node_table is None else node_table
+
+        # leaf entry must agree with the membership claim
+        if leaf_hash != self.default_string:
+            if table.get((0, leaf_index), {}).get("hash") != leaf_hash:
+                return False
+        elif (0, leaf_index) in table:
+            return False
+
+        # every sibling must be the published node at its position, or the default node
+        cur_idx = leaf_index
+        for level, sib_hash in enumerate(sibling_hashes):
+            sib_idx = cur_idx ^ 1
+            expected = table.get((level, sib_idx), self.level_defaults[level])["hash"]
+            if sib_hash != expected:
+                return False
+            cur_idx //= 2
+        return True
 
     def test_inclusion(self,key):
 

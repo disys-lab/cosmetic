@@ -724,6 +724,7 @@ class MerkleProver:
                     for i in range(self.tree_height + 1)
                 ],
                 "paths": paths,
+                "node_table": {f"{lvl},{pos}": h["hash"] for (lvl, pos), h in self.tree_only_hashes.items()},
             },
             "shapes": {
                 "record_shape": None,

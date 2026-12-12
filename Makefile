@@ -1,5 +1,5 @@
-COSMeTICProver_IMAGE=anon2026dpeval/cosmeticprover:latest
-COSMeTICStatsLogger_IMAGE=anon2026dpeval/cosmeticstatslogger:latest
+COSMeTICProver_IMAGE=anon2025dpeval/cosmeticprover:latest
+COSMeTICStatsLogger_IMAGE=anon2025dpeval/cosmeticstatslogger:latest
 PLATFORM=linux/amd64
 
 .PHONY: all
