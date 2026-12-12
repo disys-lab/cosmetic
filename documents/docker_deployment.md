@@ -8,9 +8,9 @@ CoSMeTIC ships with a two-container Docker stack. This is the recommended way to
 
 | Container name | Image | Role |
 |----------------|-------|------|
-| `zkpprover` | `anon2026dpeval/cosmeticprover:latest` | Runs all three Flask APIs (ACC / KS / LRT) |
-| `prover-stats-logger` | `anon2026dpeval/cosmeticstatslogger:latest` | Collects CPU/memory and Docker container stats during proof generation |
-| `COSMeTICprover-input-files` | `anon2026dpeval/cosmeticprover:latest` | Runs the read-only Input Files API (`api_input_files.py`) on port `5015` (see [API Reference §10](api_reference.md#10-input-files-api-port-5015)) |
+| `zkpprover` | `anon2025dpeval/cosmeticprover:latest` | Runs all three Flask APIs (ACC / KS / LRT) |
+| `prover-stats-logger` | `anon2025dpeval/cosmeticstatslogger:latest` | Collects CPU/memory and Docker container stats during proof generation |
+| `COSMeTICprover-input-files` | `anon2025dpeval/cosmeticprover:latest` | Runs the read-only Input Files API (`api_input_files.py`) on port `5015` (see [API Reference §10](api_reference.md#10-input-files-api-port-5015)) |
 
 Both containers share a Docker named volume `results_data` so proof outputs and stats logs land in the same place.
 
@@ -37,8 +37,8 @@ docker login
 Then pull:
 
 ```bash
-docker pull anon2026dpeval/cosmeticprover:latest
-docker pull anon2026dpeval/cosmeticstatslogger:latest
+docker pull anon2025dpeval/cosmeticprover:latest
+docker pull anon2025dpeval/cosmeticstatslogger:latest
 ```
 
 ---
@@ -153,8 +153,8 @@ docker compose up -d
 
 | Target | Image tag |
 |--------|-----------|
-| Prover | `anon2026dpeval/cosmeticprover:latest` |
-| Stats logger | `anon2026dpeval/cosmeticstatslogger:latest` |
+| Prover | `anon2025dpeval/cosmeticprover:latest` |
+| Stats logger | `anon2025dpeval/cosmeticstatslogger:latest` |
 
 ---
 

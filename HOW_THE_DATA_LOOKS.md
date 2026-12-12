@@ -91,4 +91,4 @@ HD:      200 numbers (one per person in HD group)
 | **3a_ks_healthy_and_HD_first20.csv** | Same, first 20 — open in Excel/Sheets. |
 
 To regenerate:  
-`docker run --rm -v "$(pwd):/workspace" -w /workspace anon2026dpeval/cosmeticprover:latest python3 visualize_datasets.py`
+`docker run --rm -v "$(pwd):/workspace" -w /workspace anon2025dpeval/cosmeticprover:latest python3 visualize_datasets.py`

@@ -1,6 +1,6 @@
 services:
   COSMeTICprover:
-    image: anon2026dpeval/cosmeticprover:latest
+    image: anon2025dpeval/cosmeticprover:latest
     container_name: COSMeTICprover
     restart: unless-stopped
     environment:
@@ -24,7 +24,7 @@ services:
       - COSMeTICprover-stats-logger
 
   COSMeTICprover-input-files:
-    image: anon2026dpeval/cosmeticprover:latest
+    image: anon2025dpeval/cosmeticprover:latest
     container_name: COSMeTICprover-input-files
     restart: unless-stopped
     environment:
@@ -38,7 +38,7 @@ services:
     command: python api_input_files.py
 
   COSMeTICprover-stats-logger:
-    image: anon2026dpeval/cosmeticstatslogger:latest
+    image: anon2025dpeval/cosmeticstatslogger:latest
     container_name: COSMeTICprover-stats-logger
     restart: unless-stopped
     ports:

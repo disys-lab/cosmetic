@@ -2,8 +2,8 @@ site_name: CoSMeTIC
 site_description: >-
   Cryptographically-Secured Sparse Merkle Tree Inclusion/Exclusion Commitment —
   zero-knowledge proofs of membership and non-membership for clinical research.
-repo_url: https://github.com/anon2026dpeval/cosmetic
-repo_name: anon2026dpeval/cosmetic
+repo_url: https://github.com/anon2025dpeval/cosmetic
+repo_name: anon2025dpeval/cosmetic
 
 docs_dir: documents
 theme:

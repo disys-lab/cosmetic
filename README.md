@@ -5,7 +5,7 @@ very robust mechanism to show whether certain user information was used in compu
 side it is also capable of proving non-inclusion. Under the hood, this framework uses Sparse Merkle Trees(SMT) to prove
 membership and non-membership. The proving mechanism is supported using zk_SNARKs powered by the EZKL framework. 
 
-Our documentation, examples and quickstart guide can be found [here](https://disys-lab.github.io/cosmetic/).
+Our documentation, examples and quickstart guide can be found in the [`documents/`](documents/index.md) directory.
 
 ## Foundational Terms
 This framework basically relies on the following for user i:
@@ -166,7 +166,7 @@ Helper scripts (they only read the `.pkl` files and are not needed to run the dr
 Run them with `python <script>.py`, or inside the prover image:
 
 ```bash
-docker run --rm -v "$(pwd):/workspace" -w /workspace anon2026dpeval/cosmeticprover:latest python3 inspect_datasets.py
+docker run --rm -v "$(pwd):/workspace" -w /workspace anon2025dpeval/cosmeticprover:latest python3 inspect_datasets.py
 ```
 
 ### Environment Variables
@@ -1055,8 +1055,8 @@ make build
 
 This builds:
 
-* `anon2026dpeval/cosmeticprover:latest`
-* `anon2026dpeval/cosmeticstatslogger:latest`
+* `anon2025dpeval/cosmeticprover:latest`
+* `anon2025dpeval/cosmeticstatslogger:latest`
 
 ### Build only prover
 
@@ -1089,13 +1089,13 @@ The following images are published and maintained:
 * **COSMeTIC Prover**
 
   ```
-  anon2026dpeval/cosmeticprover:latest
+  anon2025dpeval/cosmeticprover:latest
   ```
 
 * **COSMeTIC Stats Logger**
 
   ```
-  anon2026dpeval/cosmeticstatslogger:latest
+  anon2025dpeval/cosmeticstatslogger:latest
   ```
 
 These images are referenced in `docker-compose.yml` and can be pulled directly.
@@ -1126,6 +1126,6 @@ Once authenticated, image pulls will succeed without rate limiting.
 If you want to pull images explicitly before starting Docker Compose:
 
 ```bash
-docker pull anon2026dpeval/cosmeticprover:latest
-docker pull anon2026dpeval/cosmeticstatslogger:latest
+docker pull anon2025dpeval/cosmeticprover:latest
+docker pull anon2025dpeval/cosmeticstatslogger:latest
 ```

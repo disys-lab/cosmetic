@@ -1,18 +1,6 @@
 # CoSMeTIC Documentation
 
-**CoSMeTIC** — *Cryptographically-Secured Sparse Merkle Tree Inclusion/Exclusion Commitment* — is a framework for producing zero-knowledge proofs of membership and non-membership in aggregated computations over private user data. It is the software implementation accompanying the paper:
-
-> **"CoSMeTIC: Zero-Knowledge Computational Sparse Merkle Trees with Inclusion-Exclusion Proofs for Clinical Research"**
-> Mohammad Shahid, Paritosh Ramanan, Mohammad Fili, Guiping Hu, Hillel Haim
-> arXiv:2601.12136
-
----
-
-## Resources
-
-| Link | Description |
-|------|-------------|
-| [GitHub Repository](https://github.com/disys-lab/cosmetic) | Open source code and issue tracker |
+**CoSMeTIC** — *Cryptographically-Secured Sparse Merkle Tree Inclusion/Exclusion Commitment* — is a framework for producing zero-knowledge proofs of membership and non-membership in aggregated computations over private user data. It is the software artifact accompanying a paper currently under double-blind review.
 
 ---
 

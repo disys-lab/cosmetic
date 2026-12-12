@@ -3,7 +3,7 @@
 This describes what we found inside the three datasets used by the ACC, LRT, and KS applications. You can re-run the inspection anytime with:
 
 ```bash
-docker run --rm -v "$(pwd):/workspace" -w /workspace anon2026dpeval/cosmeticprover:latest python3 inspect_datasets.py
+docker run --rm -v "$(pwd):/workspace" -w /workspace anon2025dpeval/cosmeticprover:latest python3 inspect_datasets.py
 ```
 
 ---
